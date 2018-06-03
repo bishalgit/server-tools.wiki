@@ -119,3 +119,4 @@ Add the URL encoded signature to your request, and the result is a properly-form
 * [AWS Documentation](https://docs.aws.amazon.com/AWSECommerceService/latest/DG/rest-signature.html)
 * [adam-p](https://github.com/adam-p) - [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#lists)
 * [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
+* Stackoverflow - [Creating Anchor](https://stackoverflow.com/questions/3292903/in-markdown-what-is-the-best-way-to-link-to-a-fragment-of-a-page-i-e-some-id)
