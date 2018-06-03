@@ -9,5 +9,10 @@ Let us take an example API request for this tutorial:
 First of all you have to remember to attach the identifier and signature in headers, so that server can authenticate the request. Put followings key/value pair in the headers.
 
 * Accept: application/json
-* Authorization: Key <<base64urlsafe encoded identifier>>:<<urlsafe encoded signature>>
+* Authorization: Key &lt;&lt;base64urlsafe encoded identifier&gt;&gt;:&lt;&lt;urlsafe encoded signature&gt;&gt;
+* Content-Type: application/x-www-form-urlencoded (optional for only "post" method)
+* Put all the queries in params if the request method is _GET_ and body if the request method is _POST_.
 
+## Encoding client_id base64
+
+`base64.urlsafe_b64encode(<<client_id>>)`
