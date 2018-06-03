@@ -14,11 +14,7 @@ Let us take an example API request for this tutorial:
 > `eg: http://localhost/oauth2/get_tags?productId=1&responseGroup=ItemAttributes,Offers,Images&version=11-0-01`
 
 The following is an example of getting tags request:
-```python
-http://localhost:8069/oauth2/get_tags?productId=1
-&responseGroup=ItemAttributes%2COffers%2CImage
-&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
-```
+> http://localhost:8069/oauth2/get_tags?productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
 ## Headers configuration
 First of all you have to remember to attach the identifier and signature in headers, so that server can authenticate the request. Put followings key/value pair in the headers.
@@ -32,7 +28,9 @@ First of all you have to remember to attach the identifier and signature in head
 
 You must encode client_id with urlsafe base64 encoding method
 
-`base64.urlsafe_b64encode(<<client_id>>)`
+```python
+base64.urlsafe_b64encode(<<client_id>>)
+```
 
 ## Steps to Sign the Example Request
 1. Enter the time stamp. For this example, we'll use the UTC time 2018-06-01T13:33:02Z.
