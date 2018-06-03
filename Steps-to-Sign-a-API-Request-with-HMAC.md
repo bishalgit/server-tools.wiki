@@ -2,8 +2,8 @@
 _Developers must follow these steps in order to sign the request and make a successful and authenticated request._
 
 > This section shows the steps to sign a request with example credentials.
-* access client_id: 03a01b35-b977-4e25-9003-538a9964386a
-* Secret key: 457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1
+* <a name="client_id">access client_id: 03a01b35-b977-4e25-9003-538a9964386a</a>
+* <a name="client_secret">Secret key: 457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1</a>
 
 > **Note**
 >
@@ -86,7 +86,7 @@ canonical_string = '&'.join(listArgs)
 > /oauth2/get_tags
 > client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
-8. Calculate an RFC 2104-compliant HMAC with the provided (SHA256, SHA384, SHA512) hash algorithm using the string above with the example secret key: 457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1. For more information about this step, see documentation and code samples for your programming language.
+8. Calculate an RFC 2104-compliant HMAC with the provided (SHA256, SHA384, SHA512) hash algorithm using the string above with [the example secret key](#client_secret). For more information about this step, see documentation and code samples for your programming language.
 ```python
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import hashes, hmac
@@ -115,3 +115,7 @@ Add the URL encoded signature to your request, and the result is a properly-form
 1. Accept: application/json
 2. Authorization: Key MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh:G8L06f4Jowk8J70LY55PuLxn7CxLO6bvoAFjWOvNA9s%3D
 
+## Acknowledgments
+* [AWS Documentation](https://docs.aws.amazon.com/AWSECommerceService/latest/DG/rest-signature.html)
+* [adam-p](https://github.com/adam-p) - [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#lists)
+* [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
