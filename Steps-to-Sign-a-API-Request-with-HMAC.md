@@ -14,7 +14,7 @@ Let us take an example API request for this tutorial:
 > `eg: http://localhost/oauth2/get_tags?productId=1&responseGroup=ItemAttributes,Offers,Images&version=11-0-01`
 
 The following is an example of getting tags request:
-```
+```python
 http://localhost:8069/oauth2/get_tags?productId=1
 &responseGroup=ItemAttributes%2COffers%2CImage
 &timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
@@ -36,14 +36,14 @@ You must encode client_id with urlsafe base64 encoding method
 
 ## Steps to Sign the Example Request
 1. Enter the time stamp. For this example, we'll use the UTC time 2018-06-01T13:33:02Z.
-```
+```python
 import datetime
 datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
 ```
 > http://localhost/oauth2/get_tags?productId=1&responseGroup=ItemAttributes,Offers,Images&version=11-0-01&timestamp=2018-06-01T13:33:02Z
 
 2. URL encode the request's comma (,) and colon (:) characters, so that they don't get misinterpreted. For more information about converting to RFC 3986 specifications, see documentation and code samples for your programming language.
-```
+```python
 import urllib
 params = {"client_id":"MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh", "productId":"1", "responseGroup":"ItemAttributes,Offers,Image", "version":"11-0-01", "timestamp":"2018-06-01T13:33:02Z"}
 urllib.parse.urlencode(params)
@@ -51,14 +51,14 @@ urllib.parse.urlencode(params)
 > http://localhost/oauth2/get_tags?responseGroup=ItemAttributes%2COffers%2CImage&productId=1&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01&client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh
 
 3. Split the parameter/value pairs and delete the ampersand characters (&). The linebreaks used in the following example follow Unix convention (ASCII 0A, "line feed" character).
-```
+```python
 temp = "responseGroup=ItemAttributes%2COffers%2CImage&productId=1&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01&client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh"
 listArgs = temp.split("&")
 ```
 > ['responseGroup=ItemAttributes%2COffers%2CImage', 'productId=1', 'timestamp=2018-06-01T13%3A33%3A02Z', 'version=11-0-01', 'client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh']
 
 4. Sort your parameter/value pairs by byte value (not alphabetically, lowercase parameters will be listed after uppercase ones).
-```
+```python
 listArgs.sort()
 ```
 > **Note**
@@ -68,7 +68,7 @@ listArgs.sort()
 > ['client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh', 'productId=1', 'responseGroup=ItemAttributes%2COffers%2CImage', 'timestamp=2018-06-01T13%3A33%3A02Z', 'version=11-0-01']
 
 5. Rejoin the sorted parameter/value list with ampersands. The result is the canonical string that we'll sign:
-```
+```python
 canonical_string = '&'.join(listArgs)
 ```
 > client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
@@ -89,7 +89,7 @@ canonical_string = '&'.join(listArgs)
 > client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
 8. Calculate an RFC 2104-compliant HMAC with the provided (SHA256, SHA384, SHA512) hash algorithm using the string above with the example secret key: 457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1. For more information about this step, see documentation and code samples for your programming language.
-```
+```python
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import hashes, hmac
 import base64
@@ -103,7 +103,7 @@ digest = h.finalize()
 > G8L06f4Jowk8J70LY55PuLxn7CxLO6bvoAFjWOvNA9s=
 
 9. URL encode the plus (+) and equal (=) characters in the signature:
-```
+```python
 signature = urllib.parse.quote_plus(base64.urlsafe_b64encode(digest).decode(encoding="utf-8"))
 ```
 > G8L06f4Jowk8J70LY55PuLxn7CxLO6bvoAFjWOvNA9s%3D
