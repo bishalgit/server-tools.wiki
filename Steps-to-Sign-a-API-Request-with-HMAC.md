@@ -1,4 +1,4 @@
-# Example REST Requests
+## Example REST Requests
 _Developers must follow these steps in order to sign the request and make a successful and authenticated request._
 
 > This section shows the steps to sign a request with example credentials.
