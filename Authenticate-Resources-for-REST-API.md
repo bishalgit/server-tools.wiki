@@ -5,41 +5,39 @@ _This section shows the steps to authenticate the resources for REST API request
 > 
 > This tutorial is for the backend developer who are creating REST API for a client.
 
-1. Import the API Validator.
+1. Import the JWT Validator.
 ```python
-from odoo.addons.oauth_provider_jwt.auth.validator import APIValidator
+from odoo.addons.oauth_provider_jwt.oauth2.validator import JWTOdooValidator
 ``` 
 
-2. Call the authenticate_api method for authenticating the API request.
+2. Call the authenticate_jwt method for authenticating the API request.
 ```python
 # -*- coding: utf-8 -*-
 
 import werkzeug
 import json
-import logging
-
 from odoo import http
 from odoo.addons import oauth_provider
 from odoo.addons.web.controllers.main import ensure_db
-from odoo.addons.auth_api_hmac.auth.validator import APIValidator
-
-_logger = logging.getLogger(__name__)
+from ..oauth2.validator import JWTOdooValidator
 
 
 class OAuth2ProviderController(
         http.Controller):
     @http.route(
-            '/oauth2/get_tags', type='http', auth='none', methods=['GET'])
-    def test(self, *args, **kwargs):
+        '/oauth2/public_key', type='http', auth='none', methods=['GET'])
+    @http.route(
+        '/oauth2/test', type='http', auth='none', methods=['GET'])
+    def test(self, access_token=None, *args, **kwargs):
         """ Returns the public key of the requested client """
         ensure_db()
 
-        client = APIValidator.authenticate_api(http.request.httprequest)
-        if not client:
+        token, payload = JWTOdooValidator.authenticate_jwt(http.request.httprequest, *args, **kwargs)
+        if not token:
             return self._json_response(
                 data={'error': 'invalid_or_expired_token'}, status=401)
 
-        data = {"client_id": client.identifier}
+        data = {'check': 'helloworld!'}
         return self._json_response(data=data)
 ```
-> APIOdooValidator.authenticate_api(http.request.httprequest, *args, **kwargs)
+> JWTOdooValidator.authenticate_jwt(http.request.httprequest, *args, **kwargs)
