@@ -92,7 +92,7 @@ First, the user is given an authorization code link that looks like the followin
 Here is an explanation of the link components:
 
 * **http://localhost/oauth/authorize**: the API authorization endpoint
-* client_id=<span style="color:#e94849">client_id</span>: the application's client ID (how the API identifies the application)
-redirect_uri=CALLBACK_URL: where the service redirects the user-agent after an authorization code is granted
-response_type=code: specifies that your application is requesting an authorization code grant
-scope=read: specifies the level of access that the application is requesting
+* **client_id**=**_client_id_**: the application's _client ID_ (how the API identifies the application)
+* **redirect_uri**=**_CALLBACK_URL_**: where the service redirects the user-agent after an authorization code is granted
+* **response_type**=**_code_**: specifies that your application is requesting an authorization code grant
+* **scope**=**_read_**: specifies the level of access that the application is requesting
