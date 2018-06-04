@@ -6,4 +6,5 @@ In this guide, you will learn to create scopes for clients.
 ![Create Scope](https://github.com/bishalgit/docs/blob/master/OAuth/scope_edit.PNG)
 
 > [Create new Application](Application-Registration)
+> 
 > [OAuth Provider Grant Types](An-Introduction-to-OAuth-2-and-Its-Grant-Types)
