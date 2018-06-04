@@ -7,7 +7,7 @@ In this guide, you will learn to create new Application.
 3. Client identifier will be generated automatically.
 ![Client identifier](https://github.com/bishalgit/docs/blob/master/OAuth/application_registration_clilent_identifier.PNG)
 4. You can write method to generate client secret automatically, for now it is manual.
-![Client secret](https://github.com/bishalgit/docs/blob/master/OAuth/application_registration_clilent_secret.PNG)
+![Client secret](https://github.com/bishalgit/docs/blob/master/OAuth/application_registration_client_secret.PNG)
 5. Choose your desired application type
     * Web application resembles and computes **_Authorization Code_** grant type.
     * Mobile application resembles and computes **_Implicit_** grant type.
