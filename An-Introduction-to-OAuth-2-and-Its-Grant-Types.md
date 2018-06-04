@@ -64,4 +64,35 @@ The redirect URI is where the service will redirect the user after they authoriz
 ## Client ID and Client Secret
 Once your application is registered, the service will issue "client credentials" in the form of a client identifier and a client secret. The Client ID is a publicly exposed string that is used by the service API to identify the application, and is also used to build authorization URLs that are presented to users. The Client Secret is used to authenticate the identity of the application to the service API when the application requests to access a user's account, and must be kept private between the application and the API.
 
-> An example of application registration is discussed in [Application Registration guide](Application-Registration).
+> Follow a step by step guide [Application Registration guide](Application-Registration) to register an application.
+>
+> Follow a step by step guide [Creating Scopes](Creating-Scopes)
+
+## Authorization Grant
+In the Abstract Protocol Flow above, the first four steps cover obtaining an authorization grant and access token. The authorization grant type depends on the method used by the application to request authorization, and the grant types supported by the API. OAuth 2 defines four grant types, each of which is useful in different cases:
+* Authorization Code: used with server-side Applications
+* Implicit: used with Mobile Apps or Web Applications (applications that run on the user's device)
+* Resource Owner Password Credentials: used with trusted Applications, such as those owned by the service itself
+* Client Credentials: used with Applications API access
+
+Now we will describe grant types in more detail, their use cases and flows, in the following sections.
+
+## Grant Type: Authorization Code
+The authorization code grant type is the most commonly used because it is optimized for server-side applications, where source code is not publicly exposed, and Client Secret confidentiality can be maintained. This is a redirection-based flow, which means that the application must be capable of interacting with the user-agent (i.e. the user's web browser) and receiving API authorization codes that are routed through the user-agent.
+
+Now we will describe the authorization code flow:
+![Authorization Code Flow](https://github.com/bishalgit/docs/blob/master/OAuth/auth_code_flow.png)
+
+### Step 1: Authorization Code Link
+First, the user is given an authorization code link that looks like the following:
+
+`http:localhost/oauth/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=CALLBACK_URL&scope=1
+`
+
+Here is an explanation of the link components:
+
+* **http://localhost/oauth/authorize**: the API authorization endpoint
+* client_id=<span style="color:#e94849">client_id</span>: the application's client ID (how the API identifies the application)
+redirect_uri=CALLBACK_URL: where the service redirects the user-agent after an authorization code is granted
+response_type=code: specifies that your application is requesting an authorization code grant
+scope=read: specifies the level of access that the application is requesting
