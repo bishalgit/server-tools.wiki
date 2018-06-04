@@ -96,3 +96,6 @@ Here is an explanation of the link components:
 * **redirect_uri**=**_CALLBACK_URL_**: where the service redirects the user-agent after an authorization code is granted
 * **response_type**=**_code_**: specifies that your application is requesting an authorization code grant
 * **scope**=**_read_**: specifies the level of access that the application is requesting
+
+### Step 2: User Authorizes Application
+When the user clicks the link, they must first log in to the service, to authenticate their identity (unless they are already logged in). Then they will be prompted by the service to authorize or deny the application access to their account. Here is an example authorize application prompt:
