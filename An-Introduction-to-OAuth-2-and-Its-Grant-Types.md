@@ -86,12 +86,11 @@ Now we will describe the authorization code flow:
 ### Step 1: Authorization Code Link
 First, the user is given an authorization code link that looks like the following:
 
-`http:localhost/oauth/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=CALLBACK_URL&scope=1
-`
+`http://localhost/oauth/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=CALLBACK_URL&scope=1`
 
 Here is an explanation of the link components:
 
-* **http://localhost/oauth/authorize**: the API authorization endpoint
+* **http://localhost/oauth2/authorize**: the API authorization endpoint
 * **client_id**=**_client_id_**: the application's _client ID_ (how the API identifies the application)
 * **redirect_uri**=**_CALLBACK_URL_**: where the service redirects the user-agent after an authorization code is granted
 * **response_type**=**_code_**: specifies that your application is requesting an authorization code grant
@@ -100,3 +99,63 @@ Here is an explanation of the link components:
 ### Step 2: User Authorizes Application
 When the user clicks the link, they must first log in to the service, to authenticate their identity (unless they are already logged in). Then they will be prompted by the service to authorize or deny the application access to their account. Here is an example authorize application prompt:
 ![Authorize Resources](https://github.com/bishalgit/docs/blob/master/OAuth/permission_authorize_deny.PNG)
+
+### Step 3: Application Receives Authorization Code
+If the user clicks "Authorize", the service redirects the user-agent to the application redirect URI, which was specified during the client registration, along with an authorization code. The redirect would look something like this (assuming the application is "localhost.com"):
+`https://localhost.com/callback?code=AUTHORIZATION_CODE`
+
+### Step 4: Application Requests Access Token
+The application requests an access token from the API, by passing the authorization code along with authentication details, including the client secret, to the API token endpoint. Here is an example POST request to token endpoint:
+`http://localhost/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&grant_type=authorization_code&code=AUTHORIZATION_CODE&redirect_uri=CALLBACK_URL`
+
+### Step 5: Application Receives Access Token
+If the authorization is valid, the API will send a response containing the access token (and optionally, a refresh token) to the application. The entire response will look something like this:
+
+`{"access_token":"ACCESS_TOKEN","token_type":"bearer","expires_in":2592000,"refresh_token":"REFRESH_TOKEN","scope":"read","user_id":100101}`
+
+Now the application is authorized! It may use the token to access the user's account via the service API, limited to the scope of access, until the token expires or is revoked. If a refresh token was issued, it may be used to request new access tokens if the original token has expired.
+
+## Grant Type: Implicit
+The implicit grant type is used for mobile apps and web applications (i.e. applications that run in a web browser), where the client secret confidentiality is not guaranteed. The implicit grant type is also a redirection-based flow but the access token is given to the user-agent to forward to the application, so it may be exposed to the user and other applications on the user's device. Also, this flow does not authenticate the identity of the application, and relies on the redirect URI (that was registered with the service) to serve this purpose.
+
+The implicit grant type does not support refresh tokens.
+
+The implicit grant flow basically works as follows: the user is asked to authorize the application, then the authorization server passes the access token back to the user-agent, which passes it to the application. If you are curious about the details, read on.
+
+![Impicit Flow](https://github.com/bishalgit/docs/blob/master/OAuth/implicit_flow.PNG)
+
+### Step 1: Implicit Authorization Link
+With the implicit grant type, the user is presented with an authorization link, that requests a token from the API. This link looks just like the authorization code link, except it is requesting a token instead of a code (note the response type "token"):
+
+`http://localhost/oauth2/authorize?response_type=token&client_id=CLIENT_ID&redirect_uri=CALLBACK_URL&scope=1`
+
+### Step 2: User Authorizes Application
+When the user clicks the link, they must first log in to the service, to authenticate their identity (unless they are already logged in). Then they will be prompted by the service to authorize or deny the application access to their account. Here is an example authorize application prompt:
+![Authorize Resources](https://github.com/bishalgit/docs/blob/master/OAuth/permission_authorize_deny.PNG)
+
+### Step 3: User-agent Receives Access Token with Redirect URI
+If the user clicks "Authorize", the service redirects the user-agent to the application redirect URI, and includes a URI fragment containing the access token. It would look something like this:
+
+`https://localhost.com/callback#token=ACCESS_TOKEN`
+
+### Step 4: User-agent Follows the Redirect URI
+The user-agent follows the redirect URI but retains the access token.
+
+### Step 5: Application Sends Access Token Extraction Script
+The application returns a webpage that contains a script that can extract the access token from the full redirect URI that the user-agent has retained.
+
+### Step 6: Access Token Passed to Application
+The user-agent executes the provided script and passes the extracted access token to the application.
+
+Now the application is authorized! It may use the token to access the user's account via the service API, limited to the scope of access, until the token expires or is revoked.
+
+## Grant Type: Resource Owner Password Credentials
+With the resource owner password credentials grant type, the user provides their service credentials (username and password) directly to the application, which uses the credentials to obtain an access token from the service. This grant type should only be enabled on the authorization server if other flows are not viable. Also, it should only be used if the application is trusted by the user (e.g. it is owned by the service, or the user's desktop OS).
+
+### Password Credentials Flow
+After the user gives their credentials to the application, the application will then request an access token from the authorization server. The POST request might look something like this:
+
+`http://localhost/oauth2/token?grant_type=password&username=USERNAME&password=PASSWORD&client_id=CLIENT_ID`
+
+If the user credentials check out, the authorization server returns an access token to the application. Now the application is authorized!
+
