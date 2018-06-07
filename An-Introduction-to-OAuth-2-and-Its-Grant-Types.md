@@ -122,7 +122,7 @@ The implicit grant type does not support refresh tokens.
 
 The implicit grant flow basically works as follows: the user is asked to authorize the application, then the authorization server passes the access token back to the user-agent, which passes it to the application. If you are curious about the details, read on.
 
-![Impicit Flow](https://github.com/bishalgit/docs/blob/master/OAuth/implicit_flow.PNG)
+![Impicit Flow](https://github.com/bishalgit/docs/blob/master/OAuth/implicit_flow.png)
 
 ### Step 1: Implicit Authorization Link
 With the implicit grant type, the user is presented with an authorization link, that requests a token from the API. This link looks just like the authorization code link, except it is requesting a token instead of a code (note the response type "token"):
