@@ -99,3 +99,4 @@ Here is an explanation of the link components:
 
 ### Step 2: User Authorizes Application
 When the user clicks the link, they must first log in to the service, to authenticate their identity (unless they are already logged in). Then they will be prompted by the service to authorize or deny the application access to their account. Here is an example authorize application prompt:
+![Authorize Resources](https://github.com/bishalgit/docs/blob/master/OAuth/permission_authorize_deny.png)
