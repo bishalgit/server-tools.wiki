@@ -159,3 +159,39 @@ After the user gives their credentials to the application, the application will 
 
 If the user credentials check out, the authorization server returns an access token to the application. Now the application is authorized!
 
+## Grant Type: Client Credentials
+The client credentials grant type provides an application a way to access its own service account. Examples of when this might be useful include if an application wants to update its registered description or redirect URI, or access other data stored in its service account via the API.
+
+### Client Credentials Flow
+The application requests an access token by sending its credentials, its client ID and client secret, to the authorization server. An example POST request might look like the following:
+
+`http://localhost/oauth2/token?grant_type=client_credentials&client_id=CLIENT_ID&client_secret=CLIENT_SECRET`
+
+If the application credentials check out, the authorization server returns an access token to the application. Now the application is authorized to use its own account!
+
+> **Note**
+> 
+> OAuth Provider module does not currently support the client credentials grant type.
+
+## Example Access Token Usage
+Once the application has an access token, it may use the token to access the user's account via the API, limited to the scope of access, until the token expires or is revoked.
+
+Here is an example of an API request, using curl. Note that it includes the access token:
+
+```
+curl -X POST -H "Authorization: Bearer ACCESS_TOKEN""http://localhost/api/v1/$OBJECT" 
+```
+
+Assuming the access token is valid, the API will process the request according to its API specifications. If the access token is expired or otherwise invalid, the API will return an "invalid_or_expired_token" error.
+
+## Refresh Token Flow
+After an access token expires, using it to make a request from the API will result in an "Invalid Token Error". At this point, if a refresh token was included when the original access token was issued, it can be used to request a fresh access token from the authorization server.
+
+Here is an example POST request, using a refresh token to obtain a new access token:
+
+```
+https://localhost/oauth2/token?grant_type=refresh_token&client_id=CLIENT_ID&client_secret=CLIENT_SECRET&refresh_token=REFRESH_TOKEN
+```
+
+## Conclusion
+That concludes this OAuth 2 guide. You should now have a good idea of how OAuth 2 works, and when a particular authorization flow should be used.
