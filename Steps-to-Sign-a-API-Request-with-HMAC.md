@@ -73,7 +73,9 @@ canonical_string = '&'.join(listArgs)
 
 6. Prepend the following three lines (with line breaks) before the canonical string:
 > GET ==> method
+> 
 > localhost:8069
+> 
 > /oauth2/get_tags
 
 > **Note**
@@ -82,7 +84,9 @@ canonical_string = '&'.join(listArgs)
 
 7. The string to sign:
 > GET
+> 
 > localhost:8069
+>
 > /oauth2/get_tags
 > client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
