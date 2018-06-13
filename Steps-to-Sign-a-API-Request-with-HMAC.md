@@ -74,9 +74,9 @@ canonical_string = '&'.join(listArgs)
 6. Prepend the following three lines (with line breaks) before the canonical string:
 > GET ==> method
 > 
-localhost:8069
+> localhost:8069
 > 
-/oauth2/get_tags
+> /oauth2/get_tags
 
 > **Note**
 > 
@@ -85,9 +85,10 @@ localhost:8069
 7. The string to sign:
 > GET
 > 
-localhost:8069
+> localhost:8069
 > 
-/oauth2/get_tags
+> /oauth2/get_tags
+> 
 > client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
 8. Calculate an RFC 2104-compliant [HMAC](https://en.wikipedia.org/wiki/HMAC) with the provided ([SHA256, SHA384, SHA512](https://en.wikipedia.org/wiki/SHA-2)) hash algorithm using the string above with [the example secret key](#client_secret). For more information about this step, see documentation and code samples for your programming language.
