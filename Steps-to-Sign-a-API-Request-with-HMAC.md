@@ -29,7 +29,7 @@ First of all you have to remember to attach the identifier and signature in head
 You must encode client_id with urlsafe base64 encoding method
 
 ```python
-base64.urlsafe_b64encode(<<client_id>>)
+base64.urlsafe_b64encode(<<byte encoded client_id>>)
 ```
 
 ## Steps to Sign the Example Request
