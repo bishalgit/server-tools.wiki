@@ -50,10 +50,10 @@ urllib.parse.urlencode(params)
 
 3. Split the parameter/value pairs and delete the ampersand characters (&). The linebreaks used in the following example follow Unix convention (ASCII 0A, "line feed" character).
 ```python
-temp = "responseGroup=ItemAttributes%2COffers%2CImage&productId=1&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01&client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh"
+temp = "responseGroup=ItemAttributes%2COffers%2CImage&productId=1&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01"
 listArgs = temp.split("&")
 ```
-> ['responseGroup=ItemAttributes%2COffers%2CImage', 'productId=1', 'timestamp=2018-06-01T13%3A33%3A02Z', 'version=11-0-01', 'client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh']
+> ['responseGroup=ItemAttributes%2COffers%2CImage', 'productId=1', 'timestamp=2018-06-01T13%3A33%3A02Z', 'version=11-0-01']
 
 4. Sort your parameter/value pairs by byte value (not alphabetically, lowercase parameters will be listed after uppercase ones).
 ```python
@@ -63,13 +63,13 @@ listArgs.sort()
 >
 > In python, sort() will sort the parameter/value pairs by byte value, lowercase parameters will be listed after uppercase ones.
 
-> ['client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh', 'productId=1', 'responseGroup=ItemAttributes%2COffers%2CImage', 'timestamp=2018-06-01T13%3A33%3A02Z', 'version=11-0-01']
+> ['productId=1', 'responseGroup=ItemAttributes%2COffers%2CImage', 'timestamp=2018-06-01T13%3A33%3A02Z', 'version=11-0-01']
 
 5. Rejoin the sorted parameter/value list with ampersands. The result is the canonical string that we'll sign:
 ```python
 canonical_string = '&'.join(listArgs)
 ```
-> client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
+> productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
 6. Prepend the following three lines (with line breaks) before the canonical string:
 > GET ==> method
@@ -89,7 +89,7 @@ canonical_string = '&'.join(listArgs)
 > 
 > /oauth2/get_tags
 > 
-> client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
+> productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
 8. Calculate an RFC 2104-compliant [HMAC](https://en.wikipedia.org/wiki/HMAC) with the provided ([SHA256, SHA384, SHA512](https://en.wikipedia.org/wiki/SHA-2)) hash algorithm using the string above with [the example secret key](#client_secret). For more information about this step, see documentation and code samples for your programming language.
 ```python
@@ -98,7 +98,7 @@ from cryptography.hazmat.primitives import hashes, hmac
 import base64
 import urllib
 
-canonical_string = "GET" + "\n" + "localhost:8069" + "\n" + "/oauth2/get_tags" + "\n" + "client_id=MDNhMDFiMzUtYjk3Ny00ZTI1LTkwMDMtNTM4YTk5NjQzODZh&productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01"
+canonical_string = "GET" + "\n" + "localhost:8069" + "\n" + "/oauth2/get_tags" + "\n" + urllib.parse.urlencode({'client_id':base64.urlsafe_b64encode(bytes(<< byte encoded client_id >>,'utf-8')).decode()}) + "&" + canonical_string
 h = hmac.HMAC(b'457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1',hashes.SHA256(), backend=default_backend())
 h.update(bytes(canonical_string,'utf-8'))
 digest = h.finalize()
