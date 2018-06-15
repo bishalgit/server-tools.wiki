@@ -31,6 +31,9 @@ You must encode client_id with urlsafe base64 encoding method
 ```python
 base64.urlsafe_b64encode(<<byte encoded client_id>>)
 ```
+> **Note**
+> 
+> Prepend this encoded client_id to canonical_string (later in the process) before [the string is digested]().
 
 ## Steps to Sign the Example Request
 1. Enter the time stamp. For this example, we'll use the UTC time 2018-06-01T13:33:02Z.
