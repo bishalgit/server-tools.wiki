@@ -94,14 +94,14 @@ canonical_string = '&'.join(listArgs)
 > 
 > productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
-8. Calculate an RFC 2104-compliant [HMAC](https://en.wikipedia.org/wiki/HMAC) with the provided ([SHA256, SHA384, SHA512](https://en.wikipedia.org/wiki/SHA-2)) hash algorithm using the string above with [the example secret key](#client_secret). For more information about this step, see documentation and code samples for your programming language.
+8. <a name="prepend_client_id">Calculate</a> an RFC 2104-compliant [HMAC](https://en.wikipedia.org/wiki/HMAC) with the provided ([SHA256, SHA384, SHA512](https://en.wikipedia.org/wiki/SHA-2)) hash algorithm using the string above with [the example secret key](#client_secret). For more information about this step, see documentation and code samples for your programming language.
 ```python
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import hashes, hmac
 import base64
 import urllib
 
-canonical_string = "GET" + "\n" + "localhost:8069" + "\n" + "/oauth2/get_tags" + "\n" + <a name="prepend_client_id">urllib.parse.urlencode({'client_id':base64.urlsafe_b64encode(bytes(<< byte encoded client_id >>,'utf-8')).decode()})</a> + "&" + canonical_string
+canonical_string = "GET" + "\n" + "localhost:8069" + "\n" + "/oauth2/get_tags" + "\n" + urllib.parse.urlencode({'client_id':base64.urlsafe_b64encode(bytes(<< byte encoded client_id >>,'utf-8')).decode()}) + "&" + canonical_string
 h = hmac.HMAC(b'457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1',hashes.SHA256(), backend=default_backend())
 h.update(bytes(canonical_string,'utf-8'))
 digest = h.finalize()
