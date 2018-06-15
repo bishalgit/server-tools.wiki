@@ -33,7 +33,7 @@ base64.urlsafe_b64encode(<<byte encoded client_id>>)
 ```
 > **Note**
 > 
-> Prepend this encoded client_id to canonical_string (later in the process) before [the string is digested]().
+> Prepend this encoded client_id to canonical_string (later in the process) before [the string is digested](#prepend_client_id).
 
 ## Steps to Sign the Example Request
 1. Enter the time stamp. For this example, we'll use the UTC time 2018-06-01T13:33:02Z.
@@ -101,7 +101,7 @@ from cryptography.hazmat.primitives import hashes, hmac
 import base64
 import urllib
 
-canonical_string = "GET" + "\n" + "localhost:8069" + "\n" + "/oauth2/get_tags" + "\n" + urllib.parse.urlencode({'client_id':base64.urlsafe_b64encode(bytes(<< byte encoded client_id >>,'utf-8')).decode()}) + "&" + canonical_string
+canonical_string = "GET" + "\n" + "localhost:8069" + "\n" + "/oauth2/get_tags" + "\n" + <a name="prepend_client_id">urllib.parse.urlencode({'client_id':base64.urlsafe_b64encode(bytes(<< byte encoded client_id >>,'utf-8')).decode()})</a> + "&" + canonical_string
 h = hmac.HMAC(b'457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1',hashes.SHA256(), backend=default_backend())
 h.update(bytes(canonical_string,'utf-8'))
 digest = h.finalize()
