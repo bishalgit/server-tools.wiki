@@ -113,7 +113,7 @@ signature = urllib.parse.quote_plus(base64.urlsafe_b64encode(digest).decode(enco
 
 ## Final Request with headers
 Add the URL encoded signature to your request, and the result is a properly-formatted signed request:
-### The finl request
+### The final request
 > http://localhost:8069/oauth2/get_tags?productId=1&responseGroup=ItemAttributes%2COffers%2CImage&timestamp=2018-06-01T13%3A33%3A02Z&version=11-0-01
 
 ### With headers
