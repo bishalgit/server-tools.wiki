@@ -3,7 +3,7 @@ _Developers must follow these steps in order to sign the request and make a succ
 
 > This section shows the steps to sign a request with example credentials.
 * <a name="client_id">access client_id: 03a01b35-b977-4e25-9003-538a9964386a</a>
-* <a name="client_secret">Secret key: 457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1</a>
+* <a name="client_secret">Private key (HMAC): 457967861b296e9e4b5e006784f9219e8f6da355fdc9e28d7707b01ec58ad1d1</a>
 
 > **Note**
 >
